@@ -1,0 +1,114 @@
+{
+  "botName": "SAJU-HRRR-BOT",
+  "version": "1.0.0",
+  "language": "bn",
+  "timezone": "Asia/Dhaka",
+  "prefix": "+",
+  "adminBot": [
+    "PUT_YOUR_FACEBOOK_UID_HERE"
+  ],
+  "permissions": {
+    "note": "ডিফল্টে সব কমান্ড শুধু অ্যাডমিনের। publicCommands-এ যেগুলো আছে সেগুলো সবাই ব্যবহার করতে পারবে।",
+    "defaultRole": "admin",
+    "publicCommands": [
+      "bby"
+    ],
+    "adminOnlyCommands": [
+      "*"
+    ],
+    "noPermissionReply": true
+  },
+  "reactUnsend": {
+    "note": "বটের মেসেজে কেউ রিয়্যাক্ট দিলে সেই মেসেজ ডিলিট (unsend) হবে।",
+    "enabled": true,
+    "onlyBotMessages": true,
+    "allowedReactions": [
+      "*"
+    ],
+    "whoCanUse": "everyone",
+    "deleteDelayMs": 500,
+    "trackLastMessages": 500
+  },
+  "ownerName": "Saju",
+  "ownerLink": "PUT_YOUR_PROFILE_LINK_HERE",
+  "theme": {
+    "style": "horror",
+    "emoji": [
+      "💀",
+      "🩸",
+      "👻",
+      "🕯️",
+      "🦇",
+      "🕷️",
+      "⚰️"
+    ],
+    "divider": "━━━━━━━━ 🩸 ━━━━━━━━",
+    "helpTitle": "💀 SAJU-HRRR-BOT • অন্ধকারের কমান্ড 💀",
+    "commandsPerPage": 8
+  },
+  "messages": {
+    "welcome": "👻 {userName}, অন্ধকার ঘরে স্বাগতম... এখান থেকে ফেরা সহজ নয়। 🩸",
+    "goodbye": "⚰️ {userName} চিরতরে হারিয়ে গেল... 🕯️",
+    "unknownCommand": "🦇 '{commandName}' নামে কিছু এই অন্ধকারে নেই। {prefix}help লিখুন।",
+    "noPermission": "💀 এই কমান্ড চালানোর শক্তি তোমার নেই।",
+    "adminOnlyMode": "🕯️ বট এখন ঘুমিয়ে আছে। শুধু অ্যাডমিন জাগাতে পারে।",
+    "cooldown": "⏳ আত্মারা বিশ্রাম নিচ্ছে... {seconds} সেকেন্ড অপেক্ষা করো।",
+    "botOn": "👁️ বট জেগে উঠেছে...",
+    "botOff": "😴 বট আবার ঘুমিয়ে পড়ল..."
+  },
+  "behavior": {
+    "adminOnly": false,
+    "whiteListMode": false,
+    "whiteListThreadIDs": [],
+    "bannedUserIDs": [],
+    "bannedThreadIDs": [],
+    "autoWelcome": true,
+    "autoGoodbye": true,
+    "allowInbox": true,
+    "autoMarkRead": false,
+    "autoMarkDelivery": false,
+    "selfListen": false,
+    "listenEvents": true,
+    "forceLogin": false
+  },
+  "safety": {
+    "note": "অ্যাকাউন্ট সুরক্ষার জন্য। এগুলো কমাবেন না।",
+    "replyDelayMs": {
+      "min": 1500,
+      "max": 3500
+    },
+    "globalCommandsPerMinute": 20,
+    "perUserCooldownSeconds": 3,
+    "perThreadCommandsPerMinute": 10,
+    "maxMessageLength": 2000,
+    "maxThreadsAtOnce": 50,
+    "autoRelogin": false,
+    "pauseOnCheckpoint": true,
+    "disableEvalCommand": true,
+    "disableShellCommand": true,
+    "logUserMessages": false
+  },
+  "secrets": {
+    "note": "কোনো পাসওয়ার্ড বা কুকি এখানে লিখবেন না। .env ফাইলে রাখুন।",
+    "appStatePath": "./account.json",
+    "loadFromEnv": true,
+    "envKeys": [
+      "FB_APPSTATE_PATH",
+      "BOT_ADMIN_UID"
+    ]
+  },
+  "dashboard": {
+    "enabled": false,
+    "port": 3001,
+    "note": "পাবলিক করলে ড্যাশবোর্ড বন্ধ রাখুন বা পাসওয়ার্ড দিন।"
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "./data/database.sqlite"
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/bot.log",
+    "hideSensitive": true
+  }
+}
