@@ -1,11 +1,11 @@
 {
-  "botName": "SAJU-HRRR-BOT",
+  "botName": "★彡😈_SAJU-HRRR-BOT_😈彡★",
   "version": "1.0.0",
   "language": "bn",
   "timezone": "Asia/Dhaka",
-  "prefix": "+",
+  "prefix": ".",
   "adminBot": [
-    "PUT_YOUR_FACEBOOK_UID_HERE"
+    "100070417483483"
   ],
   "permissions": {
     "note": "ডিফল্টে সব কমান্ড শুধু অ্যাডমিনের। publicCommands-এ যেগুলো আছে সেগুলো সবাই ব্যবহার করতে পারবে।",
@@ -23,14 +23,14 @@
     "enabled": true,
     "onlyBotMessages": true,
     "allowedReactions": [
-      "*"
+      "😡"
     ],
     "whoCanUse": "everyone",
     "deleteDelayMs": 500,
     "trackLastMessages": 500
   },
-  "ownerName": "Saju",
-  "ownerLink": "PUT_YOUR_PROFILE_LINK_HERE",
+  "ownerName": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★",
+  "ownerLink": "https://www.facebook.com/saju.prince.35380399",
   "theme": {
     "style": "horror",
     "emoji": [
@@ -57,7 +57,7 @@
     "botOff": "😴 বট আবার ঘুমিয়ে পড়ল..."
   },
   "behavior": {
-    "adminOnly": false,
+    "adminOnly": true,
     "whiteListMode": false,
     "whiteListThreadIDs": [],
     "bannedUserIDs": [],
