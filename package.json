@@ -1,0 +1,17 @@
+{
+  "name": "nightmare-horror-bot",
+  "version": "1.0.0",
+  "description": "Horror-Themed Hybrid Messenger Bot (Supports Both Goat Bot & Mirai Bot)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ws3-fca": "^3.5.2",
+    "axios": "^1.7.7",
+    "fs-extra": "^11.2.0",
+    "express": "^4.21.1",
+    "moment-timezone": "^0.5.46",
+    "chalk": "^4.1.2"
+  }
+}

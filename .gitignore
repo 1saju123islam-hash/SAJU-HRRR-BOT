@@ -1,9 +1,4 @@
-# গোপন ফাইল, কখনো পাবলিক করবেন না
-account.json
-appstate.json
-fbstate.json
-.env
-*.sqlite
-data/
-logs/
 node_modules/
+appstate.json
+database/data.json
+cache/*
