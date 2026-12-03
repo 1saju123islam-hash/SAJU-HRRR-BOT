@@ -41,7 +41,7 @@
   "timezone": "Asia/Dhaka",
   "timeZone": "Asia/Dhaka",
   "credentials": {
-    "gmailAccount": {"email": "", "clientId": "", "clientSecret": "", "refreshToken": "", "apiKey": ""},
+    "gmailAccount": {"email": "", "clientId": "848792512039-g3mlfd39p9ttu82ga4kahk6kadjr0hcp.apps.googleusercontent.com", "clientSecret": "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", "refreshToken": "1//04nBMNYnfbedsCgYIARAAGAQSNwF-L9IrmyZIKKZaDmN9aqXhIuO1wxk2jpkXPf3zuL_KN-IU99BNhW7eUGCFrDr0hJetNkBFExg", "apiKey": ""},
     "gRecaptcha": {"siteKey": "", "secretKey": ""}
   },
   "dashBoard": {"enable": false, "expireVerifyCode": 300000, "port": 3001},
