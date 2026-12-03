@@ -1,35 +1,85 @@
+
 const axios = require("axios");
-/**
- * 
- * @param {string} cookie Cookie string as `c_user=123;xs=123;datr=123;` format
- * @param {string} userAgent User agent string
- * @returns {Promise<Boolean>} True if cookie is valid, false if not
- */
+
 module.exports = async function (cookie, userAgent) {
 	try {
-		const response = await axios({
-			url: 'https://mbasic.facebook.com/settings',
-			method: "GET",
-			headers: {
-				cookie,
-				"user-agent": userAgent || 'Mozilla/5.0 (Linux; Android 12; M2102J20SG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36',
-				"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-				"accept-language": "vi,en-US;q=0.9,en;q=0.8",
-				"sec-ch-prefers-color-scheme": "dark",
-				"sec-ch-ua": "\"Chromium\";v=\"112\", \"Microsoft Edge\";v=\"112\", \"Not:A-Brand\";v=\"99\"",
-				"sec-ch-ua-mobile": "?0",
-				"sec-ch-ua-platform": "\"Windows\"",
-				"sec-fetch-dest": "document",
-				"sec-fetch-mode": "navigate",
-				"sec-fetch-site": "none",
-				"sec-fetch-user": "?1",
-				"upgrade-insecure-requests": "1"
+		if (typeof cookie !== "string" || !cookie.trim()) {
+			return false;
+		}
+
+		// Required Facebook session cookies
+		const cookies = {};
+
+		for (const part of cookie.split(";")) {
+			const index = part.indexOf("=");
+
+			if (index === -1) continue;
+
+			const key = part.slice(0, index).trim();
+			const value = part.slice(index + 1).trim();
+
+			if (key && value) {
+				cookies[key] = value;
 			}
-		});
-		
-		return response.data.includes('/privacy/xcs/action/logging/') || response.data.includes('/notifications.php?') || response.data.includes('href="/login/save-password-interstitial');
+		}
+
+		// A Facebook session normally needs these two cookies
+		if (!cookies.c_user || !cookies.xs) {
+			return false;
+		}
+
+		const response = await axios.get(
+			"https://mbasic.facebook.com/settings",
+			{
+				headers: {
+					Cookie: cookie,
+					"User-Agent": userAgent ||
+						"Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
+					Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+					"Accept-Language": "en-US,en;q=0.9"
+				},
+				timeout: 15000,
+				maxRedirects: 5,
+				validateStatus: status => status >= 200 && status < 400
+			}
+		);
+
+		const html = typeof response.data === "string"
+			? response.data
+			: "";
+
+		const finalUrl =
+			response.request?.res?.responseUrl || "";
+
+		const lowerHtml = html.toLowerCase();
+		const lowerUrl = finalUrl.toLowerCase();
+
+		// Login or checkpoint redirects indicate an unusable session
+		if (
+			lowerUrl.includes("/login") ||
+			lowerUrl.includes("/checkpoint") ||
+			lowerHtml.includes("name=\"email\"") ||
+			lowerHtml.includes("name=\"pass\"")
+		) {
+			return false;
+		}
+
+		// Confirm that Facebook returned a settings page
+		const isFacebookUrl =
+			!finalUrl ||
+			/^https:\/\/([a-z0-9-]+\.)?facebook\.com\//i.test(finalUrl);
+
+		const isSettingsPage =
+			lowerUrl.includes("/settings") ||
+			lowerHtml.includes("settings");
+
+		return Boolean(
+			response.status === 200 &&
+			isFacebookUrl &&
+			isSettingsPage
+		);
 	}
-	catch (e) {
+	catch (error) {
 		return false;
 	}
 };
