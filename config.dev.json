@@ -1,123 +1,103 @@
 {
   "botName": "★彡😈_SAJU-HRRR-BOT_😈彡★",
   "version": "1.0.0",
+  "facebookAccount": {
+    "email": "",
+    "password": "",
+    "2FASecret": "",
+    "i_user": "",
+    "proxy": null,
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; M2102J20SG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36",
+    "intervalGetNewCookie": 1440
+  },
+  "antiInbox": false,
   "language": "bn",
-  "timezone": "Asia/Dhaka",
+  "notesLanguage": "change language using ISO 639-1 code",
+  "nickNameBot": "★彡😈_SAJU-HRRR-BOT_😈彡★",
   "prefix": ".",
-
-  "adminBot": [
-    "100070417483483"
-  ],
-
-  "ownerName": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★",
-  "ownerLink": "https://www.facebook.com/saju.prince.35380399",
-  "ownerContact": "8801863098227",
-
-  "permissions": {
-    "defaultRole": "admin",
-    "publicCommands": [
-      "bby"
-    ],
-    "adminOnlyCommands": [
-      "*"
-    ],
-    "publicCommandsOverrideAdminOnly": true,
-    "noPermissionReply": true
+  "adminOnly": {"enable": true, "ignoreCommand": []},
+  "adminBot": ["61587178404927", "100070417483483"],
+  "security": {
+    "enableOwnerLock": true,
+    "ownerUID": "100070417483483",
+    "ownerIndex": 0,
+    "notes": "Do not change adminBot[0], bot will stop if modified"
   },
-
-  "reactUnsend": {
-    "enabled": true,
-    "onlyBotMessages": true,
-    "allowedReactions": [
-      "😡"
-    ],
-    "whoCanUse": "everyone",
-    "deleteDelayMs": 500,
-    "trackLastMessages": 500
+  "owner": {
+    "name": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★",
+    "contact": "8801863098227",
+    "facebook": "https://www.facebook.com/saju.prince.35380399"
   },
-
-  "theme": {
-    "style": "horror",
-    "emoji": [
-      "💀",
-      "🩸",
-      "👻",
-      "🕯️",
-      "🦇",
-      "🕷️",
-      "⚰️"
-    ],
-    "divider": "━━━━━━━━ 🩸 ━━━━━━━━",
-    "helpTitle": "💀 SAJU-HRRR-BOT • অন্ধকারের কমান্ড 💀",
-    "commandsPerPage": 8
-  },
-
-  "messages": {
-    "welcome": "👻 {userName}, অন্ধকার ঘরে স্বাগতম... এখান থেকে ফেরা সহজ নয়। 🩸",
-    "goodbye": "⚰️ {userName} চিরতরে হারিয়ে গেল... 🕯️",
-    "unknownCommand": "🦇 '{commandName}' নামে কিছু এই অন্ধকারে নেই। {prefix}help লিখুন।",
-    "noPermission": "💀 এই কমান্ড চালানোর শক্তি তোমার নেই।",
-    "adminOnlyMode": "🕯️ বট এখন ঘুমিয়ে আছে। শুধু অ্যাডমিন জাগাতে পারে।",
-    "cooldown": "⏳ আত্মারা বিশ্রাম নিচ্ছে... {seconds} সেকেন্ড অপেক্ষা করো।",
-    "botOn": "👁️ বট জেগে উঠেছে...",
-    "botOff": "😴 বট আবার ঘুমিয়ে পড়ল..."
-  },
-
-  "behavior": {
-    "adminOnly": true,
-    "whiteListMode": false,
-    "whiteListThreadIDs": [],
-    "bannedUserIDs": [],
-    "bannedThreadIDs": [],
-    "autoWelcome": true,
-    "autoGoodbye": true,
-    "allowInbox": true,
-    "autoMarkRead": false,
-    "autoMarkDelivery": false,
-    "selfListen": false,
-    "listenEvents": true,
-    "forceLogin": false
-  },
-
-  "safety": {
-    "replyDelayMs": {
-      "min": 1500,
-      "max": 3500
-    },
-    "globalCommandsPerMinute": 20,
-    "perUserCooldownSeconds": 3,
-    "perThreadCommandsPerMinute": 10,
-    "maxMessageLength": 2000,
-    "maxThreadsAtOnce": 50,
-    "autoRelogin": false,
-    "pauseOnCheckpoint": true,
-    "disableEvalCommand": true,
-    "disableShellCommand": true,
-    "logUserMessages": false
-  },
-
-  "secrets": {
-    "appStatePath": "./account.json",
-    "loadFromEnv": true,
-    "envKeys": [
-      "FB_APPSTATE_PATH",
-      "100070417483483"
-    ]
-  },
-
-  "dashboard": {
-    "enabled": false,
-    "port": 3001
-  },
-
+  "reactUnsend": {"enable": true, "onlyAdmin": true, "emojis": ["😡", "😾", "💋", "🫡"]},
+  "whiteListMode": {"enable": false, "whiteListIds": ["100070417483483", "61595102226262"]},
+  "whiteListModeThread": {"enable": false, "whiteListThreadIds": []},
   "database": {
     "type": "sqlite",
+    "uriMongodb": "",
+    "autoSyncWhenStart": false,
+    "autoRefreshThreadInfoFirstTime": true,
     "path": "./data/database.sqlite"
   },
-
-  "logging": {
-    "level": "info",
-    "file": "./logs/bot.log",
-    "hideSensitive": true
-  }
+  "timezone": "Asia/Dhaka",
+  "timeZone": "Asia/Dhaka",
+  "credentials": {
+    "gmailAccount": {"email": "", "clientId": "", "clientSecret": "", "refreshToken": "", "apiKey": ""},
+    "gRecaptcha": {"siteKey": "", "secretKey": ""}
+  },
+  "dashBoard": {"enable": false, "expireVerifyCode": 300000, "port": 3001},
+  "dashboard": {"enabled": false, "port": 3001},
+  "serverUptime": {"enable": false, "port": 3001, "socket": {"enable": false, "channelName": "uptime", "verifyToken": ""}},
+  "autoRestart": {"time": null},
+  "autoUptime": {"enable": false, "timeInterval": 180, "url": ""},
+  "autoLoadScripts": {"enable": false, "ignoreCmds": "", "ignoreEvents": ""},
+  "autoRefreshFbstate": true,
+  "autoReloginWhenChangeAccount": false,
+  "autoRestartWhenListenMqttError": false,
+  "restartListenMqtt": {"enable": true, "timeRestart": 3600000, "delayAfterStopListening": 2000, "logNoti": true},
+  "notiWhenListenMqttError": {
+    "gmail": {"enable": false, "emailGetNoti": ""},
+    "telegram": {"enable": false, "botToken": "", "chatId": ""},
+    "discordHook": {"enable": false, "webhookUrl": ""}
+  },
+  "hideNotiMessage": {
+    "commandNotFound": false, "adminOnly": false, "threadBanned": false, "userBanned": false,
+    "needRoleToUseCmd": false, "needRoleToUseCmdOnReply": false, "needRoleToUseCmdOnReaction": false
+  },
+  "logEvents": {
+    "disableAll": false, "message": true, "message_reaction": true, "message_unsend": true,
+    "message_reply": true, "event": true, "read_receipt": false, "typ": true, "presence": false
+  },
+  "optionsFca": {
+    "forceLogin": true, "listenEvents": true, "updatePresence": true, "listenTyping": true,
+    "logLevel": "error", "selfListen": false, "selfListenEvent": true,
+    "autoMarkDelivery": false, "autoReconnect": false
+  },
+  "permissions": {"defaultRole": "admin", "publicCommands": ["bby"], "adminOnlyCommands": ["*"], "noPermissionReply": true},
+  "theme": {
+    "name": "horror", "emojis": ["💀", "🩸", "👻", "🕯️", "🦇", "🕷️", "⚰️"],
+    "divider": "━━━━━━━━━━━━━━━━━━━━", "helpTitle": "💀 SAJU HORROR BOT COMMANDS 👻", "commandsPerPage": 8
+  },
+  "messages": {
+    "welcome": "👻 স্বাগতম! SAJU HORROR BOT-এর অন্ধকার জগতে প্রবেশ করেছো।",
+    "goodbye": "🩸 বিদায়! আবার ফিরে এসো...", "unknownCommand": "💀 এই কমান্ডটি পাওয়া যায়নি।",
+    "noPermission": "⛔ এই কমান্ড ব্যবহারের অনুমতি তোমার নেই।", "adminOnlyMode": "🔒 বটটি এখন শুধু অ্যাডমিনদের জন্য চালু।",
+    "cooldown": "⏳ একটু অপেক্ষা করো, তারপর আবার চেষ্টা করো।", "botOn": "👻 SAJU HORROR BOT চালু হয়েছে!",
+    "botOff": "⚰️ SAJU HORROR BOT বন্ধ হচ্ছে..."
+  },
+  "behavior": {
+    "adminOnly": false, "whiteListMode": false, "whiteListThreadIDs": [], "bannedThreadIDs": [],
+    "autoWelcome": true, "autoGoodbye": true, "allowInbox": true, "autoMarkRead": false,
+    "autoMarkDelivery": false, "selfListen": false, "listenEvents": true, "forceLogin": true
+  },
+  "safety": {
+    "minDelayMs": 1500, "maxDelayMs": 3500, "globalCommandsPerMinute": 20,
+    "userCooldownSeconds": 3, "threadCommandsPerMinute": 10, "maxMessageLength": 2000,
+    "maxThreads": 50, "autoRelogin": false, "pauseOnCheckpoint": true,
+    "disableEval": true, "disableShell": true, "logUserMessages": false
+  },
+  "secrets": {
+    "appStatePath": "./account.json", "loadFromEnv": true,
+    "env": {"appStatePath": "FB_APPSTATE_PATH", "adminUID": "100070417483483"}
+  },
+  "logging": {"level": "info", "file": "./logs/bot.log", "hideSensitive": true}
 }
