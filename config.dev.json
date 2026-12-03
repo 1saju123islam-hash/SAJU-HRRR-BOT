@@ -41,8 +41,8 @@
   "timezone": "Asia/Dhaka",
   "timeZone": "Asia/Dhaka",
   "credentials": {
-    "gmailAccount": {"email": "", "clientId": "848792512039-g3mlfd39p9ttu82ga4kahk6kadjr0hcp.apps.googleusercontent.com", "clientSecret": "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", "refreshToken": "1//04nBMNYnfbedsCgYIARAAGAQSNwF-L9IrmyZIKKZaDmN9aqXhIuO1wxk2jpkXPf3zuL_KN-IU99BNhW7eUGCFrDr0hJetNkBFExg", "apiKey": ""},
-    "gRecaptcha": {"siteKey": "", "secretKey": ""}
+    "gmailAccount": {"email": "itsehan208@gmail.com", "clientId": "1021502973839-dargpljmbn9jtspsv9odndf3ehjkpghm.apps.googleusercontent.com", "clientSecret": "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", "refreshToken": "1//04an7sEWacfFbCgYIARAAGAQSNwF-L9IrSMcYxNsUH4oEQ-g1qmFCqWcLmKABoD5X3VGpdJFR_ADSuhnd_e_vAMOFnOBYzuG21R4", "apiKey": "1//04an7sEWacfFbCgYIARAAGAQSNwF-L9IrSMcYxNsUH4oEQ-g1qmFCqWcLmKABoD5X3VGpdJFR_ADSuhnd_e_vAMOFnOBYzuG21R4"},
+    "gRecaptcha": {"siteKey": "6LekxB4qAAAAABnQ-7BceGtHsyQJLhTg7gxvCX2z", "secretKey": "6LekxB4qAAAAANHFbO2D-P4J5co0-cY6q7VLDz1m"}
   },
   "dashBoard": {"enable": false, "expireVerifyCode": 300000, "port": 3001},
   "dashboard": {"enabled": false, "port": 3001},
