@@ -4,11 +4,16 @@
   "language": "bn",
   "timezone": "Asia/Dhaka",
   "prefix": ".",
+
   "adminBot": [
     "100070417483483"
   ],
+
+  "ownerName": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★",
+  "ownerLink": "https://www.facebook.com/saju.prince.35380399",
+  "ownerContact": "8801863098227",
+
   "permissions": {
-    "note": "ডিফল্টে সব কমান্ড শুধু অ্যাডমিনের। publicCommands-এ যেগুলো আছে সেগুলো সবাই ব্যবহার করতে পারবে।",
     "defaultRole": "admin",
     "publicCommands": [
       "bby"
@@ -16,10 +21,11 @@
     "adminOnlyCommands": [
       "*"
     ],
+    "publicCommandsOverrideAdminOnly": true,
     "noPermissionReply": true
   },
+
   "reactUnsend": {
-    "note": "বটের মেসেজে কেউ রিয়্যাক্ট দিলে সেই মেসেজ ডিলিট (unsend) হবে।",
     "enabled": true,
     "onlyBotMessages": true,
     "allowedReactions": [
@@ -29,8 +35,7 @@
     "deleteDelayMs": 500,
     "trackLastMessages": 500
   },
-  "ownerName": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★",
-  "ownerLink": "https://www.facebook.com/saju.prince.35380399",
+
   "theme": {
     "style": "horror",
     "emoji": [
@@ -46,6 +51,7 @@
     "helpTitle": "💀 SAJU-HRRR-BOT • অন্ধকারের কমান্ড 💀",
     "commandsPerPage": 8
   },
+
   "messages": {
     "welcome": "👻 {userName}, অন্ধকার ঘরে স্বাগতম... এখান থেকে ফেরা সহজ নয়। 🩸",
     "goodbye": "⚰️ {userName} চিরতরে হারিয়ে গেল... 🕯️",
@@ -56,6 +62,7 @@
     "botOn": "👁️ বট জেগে উঠেছে...",
     "botOff": "😴 বট আবার ঘুমিয়ে পড়ল..."
   },
+
   "behavior": {
     "adminOnly": true,
     "whiteListMode": false,
@@ -71,8 +78,8 @@
     "listenEvents": true,
     "forceLogin": false
   },
+
   "safety": {
-    "note": "অ্যাকাউন্ট সুরক্ষার জন্য। এগুলো কমাবেন না।",
     "replyDelayMs": {
       "min": 1500,
       "max": 3500
@@ -88,24 +95,26 @@
     "disableShellCommand": true,
     "logUserMessages": false
   },
+
   "secrets": {
-    "note": "কোনো পাসওয়ার্ড বা কুকি এখানে লিখবেন না। .env ফাইলে রাখুন।",
     "appStatePath": "./account.json",
     "loadFromEnv": true,
     "envKeys": [
       "FB_APPSTATE_PATH",
-      "BOT_ADMIN_UID"
+      "100070417483483"
     ]
   },
+
   "dashboard": {
     "enabled": false,
-    "port": 3001,
-    "note": "পাবলিক করলে ড্যাশবোর্ড বন্ধ রাখুন বা পাসওয়ার্ড দিন।"
+    "port": 3001
   },
+
   "database": {
     "type": "sqlite",
     "path": "./data/database.sqlite"
   },
+
   "logging": {
     "level": "info",
     "file": "./logs/bot.log",
