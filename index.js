@@ -1,39 +1,32 @@
-const { spawn } = require('child_process');
-const express = require('express');
-const chalk = require('chalk');
-const config = require('./config.json');
+const fs = require("fs");
+const login = require("ws3-fca");
 
-const app = express();
-const PORT = process.env.PORT || config.port || 3000;
+// account.txt বা appstate.json থেকে কুকি রিড করা
+const appState = JSON.parse(fs.readFileSync("account.txt", "utf8"));
 
-app.get('/', (req, res) => {
-  res.send(
-    '<body style="background:#070000;color:#cc0000;font-family:monospace;text-align:center;padding-top:80px;">' +
-    '<h1>🩸 ' + config.botName + ' IS AWAKE... 🩸</h1>' +
-    '<p style="color:#888;">The darkness is listening to Messenger.</p>' +
-    '</body>'
-  );
-});
-
-app.listen(PORT, () => {
-  console.log(chalk.red.bold('\n[🩸 PORTAL OPEN] Horror Uptime Server running on port ' + PORT));
-});
-
-function startBot() {
-  const child = spawn('node', ['main.js'], {
-    cwd: __dirname,
-    stdio: 'inherit',
-    shell: true
-  });
-
-  child.on('close', (code) => {
-    if (code === 2) {
-      console.log(chalk.red('[💀 RITUAL STOPPED] Bot terminated manually.'));
-      process.exit(0);
+login({ appState }, (err, api) => {
+    if (err) {
+        console.error("লগইন ব্যর্থ হয়েছে:", err);
+        return;
     }
-    console.log(chalk.yellow('[👻 SOUL REBORN] Bot crashed with code ' + code + '. Respawning in 3s...'));
-    setTimeout(startBot, 3000);
-  });
-}
 
-startBot();
+    console.log("সফলভাবে বট লগইন হয়েছে! বট আইডি:", api.getCurrentUserID());
+
+    // বটের সেটিংস
+    api.setOptions({
+        listenEvents: true,
+        selfListen: false,
+        forceLogin: true
+    });
+
+    // মেসেজ রিসিভ এবং রিপ্লাই হ্যান্ডলার (এখানে Goat ও Mirai কমান্ড যুক্ত হবে)
+    api.listenMqtt((err, event) => {
+        if (err) return console.error(err);
+
+        if (event.type === "message" && event.body) {
+            if (event.body.toLowerCase() === "ping") {
+                api.sendMessage("Pong! বট চালু আছে।", event.threadID, event.messageID);
+            }
+        }
+    });
+});
