@@ -10,7 +10,7 @@
     "test": "node test/run.js"
   },
   "dependencies": {
-    "mr-juwel-fca": "^1.0.11"
+    "@miraipr0ject/assets": "^1.0.9",
   },
   "license": "MIT"
 }
