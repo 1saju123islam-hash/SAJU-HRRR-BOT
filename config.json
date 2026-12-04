@@ -57,7 +57,7 @@
   "autoGoodbye": true,
   "hideNotiMessage": {
     "commandNotFound": false,
-    "adminOnly": false,
+    "adminOnly": true,
     "threadBanned": false,
     "userBanned": false,
     "needRoleToUseCmd": false,
@@ -97,12 +97,12 @@
     "time": null
   },
   "autoUptime": {
-    "enable": false,
+    "enable": true,
     "timeInterval": 180,
-    "url": ""
+    "url": "https://saju-hrrr-bot-83c3.onrender.com"
   },
   "serverUptime": {
-    "enable": false,
+    "enable": true,
     "port": 3001
   },
   "notiWhenListenMqttError": {
