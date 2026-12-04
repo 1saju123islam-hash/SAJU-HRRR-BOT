@@ -1,40 +1,16 @@
 
-const {
-  existsSync,
-  readFileSync,
-  writeFileSync,
-  renameSync,
-  chmodSync,
-  unlinkSync,
-  copyFileSync
-} = require("fs");
+"use strict";
 
-const { resolve, join } = require("path");
+const fs = require("fs");
+const path = require("path");
 const logger = require("../../utils/log");
 
 const REQUIRED_COOKIES = ["c_user", "xs"];
 
 function errorText(err) {
-  const redact = require("../../utils/log").redactSecrets;
-  let text = "";
-
-  if (!err) return "";
-  if (typeof err === "string") text = err;
-  else if (err.message) text = err.message;
-  else if (err.error) text = String(err.error);
-  else {
-    try {
-      text = JSON.stringify(err);
-    } catch {
-      text = String(err);
-    }
-  }
-
-  try {
-    return redact ? redact(text) : text;
-  } catch (_) {
-    return text;
-  }
+  return logger.redactSecrets
+    ? logger.redactSecrets(err)
+    : String(err?.message || err || "Unknown error");
 }
 
 function getAppStatePath() {
@@ -42,8 +18,8 @@ function getAppStatePath() {
     process.env.FB_APPSTATE_PATH ||
     process.env.APPSTATE_PATH;
 
-  if (envPath && String(envPath).trim()) {
-    return resolve(String(envPath).trim());
+  if (envPath && envPath.trim()) {
+    return path.resolve(envPath.trim());
   }
 
   const name =
@@ -54,78 +30,123 @@ function getAppStatePath() {
     (global.client && global.client.mainPath) ||
     process.cwd();
 
-  return resolve(join(root, name));
+  return path.resolve(root, name);
+}
+
+function normalizeCookies(data) {
+  if (!Array.isArray(data)) return null;
+
+  const cookies = data.map((item) => {
+    if (!item || typeof item !== "object") return null;
+
+    return {
+      ...item,
+      key: item.key || item.name,
+      value:
+        item.value === undefined || item.value === null
+          ? ""
+          : String(item.value)
+    };
+  });
+
+  if (cookies.some((item) => !item || !item.key)) {
+    return null;
+  }
+
+  return cookies;
 }
 
 function parseAppStateValue(raw) {
   if (!raw) return null;
 
-  const text = String(raw).trim();
-  if (!text) return null;
+  const value = String(raw).trim();
+  if (!value) return null;
 
-  let parsed = null;
+  let parsed;
 
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(value);
   } catch (_) {
     try {
       parsed = JSON.parse(
-        Buffer.from(text, "base64").toString("utf8")
+        Buffer.from(value, "base64").toString("utf8")
       );
     } catch (_) {
       parsed = null;
     }
   }
 
-  if (!Array.isArray(parsed)) {
-    parsed = text
-      .split(";")
-      .map(part => part.trim())
-      .filter(Boolean)
-      .map(pair => {
-        const idx = pair.indexOf("=");
-
-        const key =
-          (idx === -1 ? pair : pair.slice(0, idx)).trim();
-
-        const value =
-          (idx === -1 ? "" : pair.slice(idx + 1)).trim();
-
-        return {
-          key,
-          value,
-          domain: ".facebook.com",
-          path: "/",
-          secure: true
-        };
-      });
-
-    if (!parsed.length) return null;
+  if (Array.isArray(parsed)) {
+    const normalized = normalizeCookies(parsed);
+    return normalized && validateAppState(normalized).valid
+      ? normalized
+      : null;
   }
 
-  const check = validateAppState(parsed);
-  return check.valid ? parsed : null;
+  // Plain cookie string: c_user=...; xs=...
+  const cookies = value
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const index = part.indexOf("=");
+
+      if (index <= 0) return null;
+
+      return {
+        key: part.slice(0, index).trim(),
+        value: part.slice(index + 1).trim(),
+        domain: ".facebook.com",
+        path: "/"
+      };
+    });
+
+  if (cookies.some((item) => !item)) return null;
+
+  const normalized = normalizeCookies(cookies);
+
+  return normalized && validateAppState(normalized).valid
+    ? normalized
+    : null;
 }
 
 function loadAppStateFromEnv() {
-  return parseAppStateValue(
+  const encoded = process.env.FB_APPSTATE_B64;
+  const json = process.env.FB_APPSTATE_JSON;
+  const normal =
     process.env.APPSTATE ||
-    process.env.APP_STATE
-  );
+    process.env.APP_STATE;
+
+  if (encoded) {
+    try {
+      const decoded = Buffer
+        .from(encoded.trim(), "base64")
+        .toString("utf8");
+
+      const result = parseAppStateValue(decoded);
+      if (result) return result;
+    } catch (_) {
+      logger("FB_APPSTATE_B64 could not be decoded.", "error");
+    }
+  }
+
+  if (json) {
+    const result = parseAppStateValue(json);
+    if (result) return result;
+  }
+
+  if (normal) {
+    return parseAppStateValue(normal);
+  }
+
+  return null;
 }
 
 function validateAppState(appState) {
-  if (!Array.isArray(appState)) {
+  if (!Array.isArray(appState) || appState.length === 0) {
     return {
       valid: false,
-      reason: "AppState must be an array of cookies"
-    };
-  }
-
-  if (appState.length === 0) {
-    return {
-      valid: false,
-      reason: "AppState is empty"
+      reason: "AppState must be a non-empty cookie array"
     };
   }
 
@@ -134,11 +155,12 @@ function validateAppState(appState) {
       !cookie ||
       typeof cookie !== "object" ||
       typeof cookie.key !== "string" ||
+      !cookie.key.trim() ||
       typeof cookie.value !== "string"
     ) {
       return {
         valid: false,
-        reason: "AppState contains a malformed cookie entry"
+        reason: "Malformed cookie entry"
       };
     }
   }
@@ -147,19 +169,14 @@ function validateAppState(appState) {
 }
 
 function hasSessionCookies(appState) {
-  if (!Array.isArray(appState)) {
-    return {
-      ok: false,
-      missing: REQUIRED_COOKIES.slice()
-    };
-  }
-
   const keys = new Set(
-    appState.map(cookie => cookie && cookie.key)
+    Array.isArray(appState)
+      ? appState.map((cookie) => cookie && cookie.key)
+      : []
   );
 
   const missing = REQUIRED_COOKIES.filter(
-    key => !keys.has(key)
+    (key) => !keys.has(key)
   );
 
   return {
@@ -170,143 +187,110 @@ function hasSessionCookies(appState) {
 
 function loadAppState(filePath, fallback) {
   if (Array.isArray(fallback) && fallback.length) {
-    const check = validateAppState(fallback);
+    const normalized = normalizeCookies(fallback);
 
-    if (check.valid) return fallback;
-
-    logger(
-      `Passed AppState invalid (${check.reason}); falling back to file.`,
-      "[ LOGIN ]"
-    );
+    if (normalized && validateAppState(normalized).valid) {
+      return normalized;
+    }
   }
 
-  const fromEnv = loadAppStateFromEnv();
+  const envState = loadAppStateFromEnv();
 
-  if (fromEnv) {
+  if (envState) {
     if (!global.__appStateSourceLogged) {
       global.__appStateSourceLogged = true;
-
-      logger(
-        "AppState source: APPSTATE environment variable.",
-        "[ LOGIN ]"
-      );
+      logger("AppState loaded from environment.", "[ LOGIN ]");
     }
 
-    return fromEnv;
+    return envState;
   }
 
-  const resolved = resolve(filePath || "");
+  const resolved = path.resolve(filePath || getAppStatePath());
 
-  if (!resolved || !existsSync(resolved)) {
+  if (!fs.existsSync(resolved)) {
     throw new Error(
-      `AppState file not found: ${resolved || "(no path)"}.`
+      "AppState file not found. Configure FB_APPSTATE_B64 or FB_APPSTATE_JSON."
     );
   }
 
-  let parsed;
+  let data;
 
   try {
-    parsed = JSON.parse(
-      readFileSync(resolved, "utf8")
-    );
-  } catch (e) {
+    data = JSON.parse(fs.readFileSync(resolved, "utf8"));
+  } catch (err) {
     throw new Error(
-      `AppState file is malformed JSON: ${errorText(e)}`
+      "AppState JSON could not be read: " + errorText(err)
     );
   }
 
-  const check = validateAppState(parsed);
+  const normalized = normalizeCookies(data);
+  const check = validateAppState(normalized);
 
   if (!check.valid) {
-    throw new Error(
-      `AppState invalid: ${check.reason}`
-    );
+    throw new Error("Invalid AppState: " + check.reason);
   }
 
-  return parsed;
+  return normalized;
 }
 
 function backupAppState(filePath) {
-  const resolved = resolve(filePath);
+  const resolved = path.resolve(filePath);
 
-  if (!existsSync(resolved)) return false;
+  if (!fs.existsSync(resolved)) return false;
 
   try {
-    copyFileSync(resolved, `${resolved}.bak`);
+    fs.copyFileSync(resolved, resolved + ".bak");
     return true;
-  } catch (e) {
-    logger(
-      `AppState backup failed: ${errorText(e)}`,
-      "warn"
-    );
-
+  } catch (err) {
+    logger("AppState backup failed: " + errorText(err), "warn");
     return false;
   }
 }
 
 function saveAppState(filePath, appState, options = {}) {
-  if (
-    !Array.isArray(appState) ||
-    appState.length === 0
-  ) {
-    return false;
+  const normalized = normalizeCookies(appState);
+  const check = validateAppState(normalized);
+
+  if (!check.valid) return false;
+
+  const resolved = path.resolve(filePath);
+
+  if (options.backup !== false) {
+    backupAppState(resolved);
   }
 
-  const check = validateAppState(appState);
-
-  if (!check.valid) {
-    logger(
-      `Refusing to save invalid AppState (${check.reason}).`,
-      "warn"
-    );
-
-    return false;
-  }
-
-  const resolved = resolve(filePath);
-  const { backup = true } = options;
-
-  if (backup) backupAppState(resolved);
-
-  const tmp = `${resolved}.tmp`;
+  const temp = resolved + ".tmp";
 
   try {
-    writeFileSync(
-      tmp,
-      JSON.stringify(appState, null, "\t"),
-      {
-        encoding: "utf8",
-        mode: 0o600
-      }
+    fs.writeFileSync(
+      temp,
+      JSON.stringify(normalized, null, 2),
+      { encoding: "utf8", mode: 0o600 }
     );
 
-    renameSync(tmp, resolved);
-  } catch (e) {
+    fs.renameSync(temp, resolved);
+
     try {
-      unlinkSync(tmp);
+      fs.chmodSync(resolved, 0o600);
     } catch (_) {}
 
-    logger(
-      `AppState save failed: ${errorText(e)}`,
-      "warn"
-    );
+    return true;
+  } catch (err) {
+    try {
+      fs.unlinkSync(temp);
+    } catch (_) {}
 
+    logger("AppState save failed: " + errorText(err), "error");
     return false;
   }
-
-  try {
-    chmodSync(resolved, 0o600);
-  } catch (_) {}
-
-  return true;
 }
 
 module.exports = {
   REQUIRED_COOKIES,
   errorText,
+  getAppStatePath,
   parseAppStateValue,
   loadAppStateFromEnv,
-  getAppStatePath,
   validateAppState,
   hasSessionCookies,
   loadAppState,
