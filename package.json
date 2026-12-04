@@ -1,16 +1,61 @@
 {
-  "name": "saju-hrrr-bot",
-  "version": "2.0.0",
-  "description": "SAJU HORROR BOT - পরিষ্কার ও নিরাপদ মেসেঞ্জার বট",
-  "main": "index.js",
-  "engines": { "node": ">=18" },
+  "name": "HRRR_BOT_S",
+  "version": "3.0.0",
+  "description": "HRRR_BOT_S 😈 - A terrifying Horror-themed Messenger Bot, created by saju_islam. Enter the darkness if you dare...",
+  "main": "Juwel.js",
+  "engines": {
+    "node": "22.x",
+    "npm": ">=10.0.0 <13.0.0"
+  },
   "scripts": {
-    "start": "node index.js",
-    "check": "node scripts/check.js",
-    "test": "node test/run.js"
+    "start": "node guardian/start.js",
+    "postinstall": "npx --yes playwright install --with-deps chromium || npx --yes playwright install chromium || echo [guardian] browser install skipped",
+    "login": "node login"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1saju123islam-hash/SAJU-HRRR-BOT.git"
+  },
+  "keywords": [
+    "bot",
+    "facebook",
+    "juwelproject",
+    "messenger",
+    "javascript",
+    "JUWEL",
+    "mirai",
+    "goat",
+    "goat mirai mix bot"
+  ],
+  "author": "saju_islam",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/GOAT-MIRAI-MIX/MR-JUWEL/issues"
+  },
+  "homepage": "https://github.com/GOAT-MIRAI-MIX/MR-JUWEL#readme",
+  "optionalDependencies": {
+    "playwright": "^1.48.0"
   },
   "dependencies": {
     "@miraipr0ject/assets": "^1.0.9",
-  },
-  "license": "MIT"
+    "axios": "^1.6.0",
+    "canvas": "^3.2.0",
+    "chalk": "^4.1.2",
+    "express": "^4.19.2",
+    "form-data": "^4.0.0",
+    "fs-extra": "^11.2.0",
+    "image-downloader": "^4.3.0",
+    "moment": "^2.29.4",
+    "moment-timezone": "^0.5.43",
+    "mr-juwel-fca": "latest",
+    "node-schedule": "^2.1.1",
+    "request": "^2.88.2",
+    "sequelize": "^6.21.4",
+    "shaon-videos-downloader": "^1.0.1",
+    "sqlite3": "^5.1.7",
+    "string-similarity": "^4.0.4",
+    "yt-search": "^2.10.4",
+    "ytdl-core": "^4.11.2",
+    "youtube-search-api": "^2.0.1"
+  }
 }
